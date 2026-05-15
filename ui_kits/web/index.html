@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NuviraHub — Web UI Kit</title>
+  <link rel="stylesheet" href="../../colors_and_type.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="pages.css" />
+  <script>
+    // Apply saved theme before render to avoid a flash
+    try { document.documentElement.dataset.theme = localStorage.getItem('nh-theme') || 'dark'; } catch (e) {}
+  </script>
+  <style>
+    /* Floating page-switcher for the kit demo */
+    .kit-switcher {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      z-index: 210;
+      display: flex; gap: 4px; padding: 4px;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 100px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.7);
+    }
+    .kit-switcher button {
+      height: 36px; padding: 0 18px;
+      border: 0; background: transparent; cursor: pointer;
+      color: var(--ivory-muted);
+      font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
+      border-radius: 100px;
+      transition: var(--tr-default);
+    }
+    .kit-switcher button:hover { color: var(--champagne); }
+    .kit-switcher button.is-active { background: var(--gold); color: var(--obsidian); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="Components.jsx"></script>
+  <script type="text/babel" src="Gallery.jsx"></script>
+  <script type="text/babel" src="Calendar.jsx"></script>
+  <script type="text/babel" src="LandingPage.jsx"></script>
+  <script type="text/babel" src="EventDetailPage.jsx"></script>
+  <script type="text/babel" src="CheckoutPage.jsx"></script>
+  <script type="text/babel" src="PaymentPage.jsx"></script>
+  <script type="text/babel" src="ConfirmationPage.jsx"></script>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function KitApp() {
+      const [page, setPage] = useState("landing");
+      window.NHNav = setPage;
+      const map = {
+        landing: NH.LandingPage,
+        event: NH.EventDetailPage,
+        checkout: NH.CheckoutPage,
+        payment: NH.PaymentPage,
+        confirmation: NH.ConfirmationPage,
+      };
+      const PageEl = map[page] || NH.LandingPage;
+      React.useEffect(() => { window.scrollTo(0, 0); }, [page]);
+      return (
+        <>
+          <PageEl />
+          <NH.WhatsAppFloat />
+          <div className="kit-switcher" role="tablist">
+            <button className={page === "landing" ? "is-active" : ""} onClick={() => setPage("landing")}>Landing</button>
+            <button className={page === "event" ? "is-active" : ""} onClick={() => setPage("event")}>Event</button>
+            <button className={page === "checkout" ? "is-active" : ""} onClick={() => setPage("checkout")}>Attendee</button>
+            <button className={page === "payment" ? "is-active" : ""} onClick={() => setPage("payment")}>Payment</button>
+            <button className={page === "confirmation" ? "is-active" : ""} onClick={() => setPage("confirmation")}>Confirmed</button>
+          </div>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<KitApp />);
+  </script>
+</body>
+</html>

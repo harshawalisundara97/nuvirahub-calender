@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Badges & Status Pills</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 24px 28px; background: var(--obsidian); display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 4px; font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+  .b-category { background: rgba(14,14,14,0.78); color: var(--gold); border: 1px solid rgba(201,168,76,0.32); }
+  .b-pill { border-radius: 100px; height: 24px; padding: 0 12px; font-size: 10px; }
+  .b-avail { color: #9CC59A; background: rgba(111,168,106,0.14); border: 1px solid rgba(111,168,106,0.35); }
+  .b-lim   { color: #E2B968; background: rgba(201,154,76,0.14); border: 1px solid rgba(201,154,76,0.40); }
+  .b-sold  { color: #C68A85; background: rgba(138,74,69,0.18); border: 1px solid rgba(138,74,69,0.45); }
+  .b-tier  { color: var(--gold); border: 1px solid rgba(201,168,76,0.5); background: transparent; border-radius: 4px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; }
+  .lab { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-muted); min-width: 110px; }
+</style>
+</head>
+<body>
+  <div class="row"><span class="lab">Category</span>
+    <span class="badge b-category">Music</span>
+    <span class="badge b-category">Gastronomy</span>
+    <span class="badge b-category">Arts</span>
+  </div>
+  <div class="row"><span class="lab">Tier</span>
+    <span class="badge b-tier">General</span>
+    <span class="badge b-tier">VIP</span>
+    <span class="badge b-tier">Platinum</span>
+  </div>
+  <div class="row"><span class="lab">Availability</span>
+    <span class="badge b-pill b-avail"><span class="dot" style="background:#6FA86A"></span>Available</span>
+    <span class="badge b-pill b-lim"><span class="dot" style="background:#C99A4C"></span>Limited</span>
+    <span class="badge b-pill b-sold"><span class="dot" style="background:#8A4A45"></span>Sold Out</span>
+  </div>
+</body>
+</html>

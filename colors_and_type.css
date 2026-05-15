@@ -1,0 +1,258 @@
+/* ============================================================
+   NuviraHub — Design Tokens
+   Luxury event ticketing platform.
+   Refined, premium, theatrical.
+   ============================================================ */
+
+/* Cormorant Garamond — still loaded from Google Fonts (no brand file supplied). */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
+
+/* DM Sans — brand-supplied font file. Only ExtraLight (200) was uploaded;
+   we map the same file to 300/400/500 as a temporary substitute so the
+   design system still works at every weight. Replace with the full family
+   when the rest of the weights arrive. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("fonts/DMSans_24pt-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/DMSans_24pt-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/DMSans_24pt-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/DMSans_24pt-ExtraLight.ttf") format("truetype");
+}
+
+:root {
+  /* ---------- COLOR — Core palette ---------- */
+  --obsidian: #0E0E0E;        /* page background */
+  --card-surface: #1A1A1A;    /* elevated surface */
+  --gold: #C9A84C;            /* primary accent — burnished gold */
+  --champagne: #E8C97A;       /* hover / highlight */
+  --aged-gold: #8B6E2E;       /* borders, dividers, low-emphasis */
+  --ivory: #F5F0E8;           /* primary text */
+
+  /* ---------- COLOR — Derived neutrals & state ---------- */
+  --ivory-muted: rgba(245, 240, 232, 0.62);
+  --ivory-faint: rgba(245, 240, 232, 0.38);
+  --hairline: rgba(139, 110, 46, 0.32);     /* aged gold @ 32% — subtle dividers */
+  --hairline-strong: rgba(201, 168, 76, 0.55);
+  --overlay-scrim: rgba(14, 14, 14, 0.72);  /* hero image overlay */
+  --shadow-scrim: rgba(0, 0, 0, 0.45);
+
+  /* Semantic — status */
+  --status-available: #6FA86A;  /* aged green — restrained */
+  --status-limited: #C99A4C;    /* warm amber */
+  --status-soldout: #8A4A45;    /* muted oxblood */
+
+  /* Semantic — UI assignments */
+  --bg: var(--obsidian);
+  --bg-elevated: var(--card-surface);
+  --fg: var(--ivory);
+  --fg-muted: var(--ivory-muted);
+  --fg-faint: var(--ivory-faint);
+  --accent: var(--gold);
+  --accent-hover: var(--champagne);
+  --border: var(--hairline);
+  --border-strong: var(--aged-gold);
+
+  /* ---------- TYPOGRAPHY — Families ---------- */
+  --font-serif: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ---------- TYPOGRAPHY — Scale ---------- */
+  /* Display — Cormorant Garamond */
+  --fs-display-lg: 48px;   --lh-display-lg: 1.04;   --ls-display-lg: -0.01em;
+  --fs-display-md: 40px;   --lh-display-md: 1.06;   --ls-display-md: -0.005em;
+  --fs-display-sm: 32px;   --lh-display-sm: 1.10;   --ls-display-sm: 0;
+
+  /* Headings — Cormorant Garamond */
+  --fs-h1: 24px;           --lh-h1: 1.20;           --ls-h1: 0;
+  --fs-h2: 20px;           --lh-h2: 1.25;           --ls-h2: 0;
+
+  /* Body — DM Sans */
+  --fs-body-lg: 16px;      --lh-body-lg: 1.55;      --ls-body-lg: 0;
+  --fs-body: 14px;         --lh-body: 1.60;         --ls-body: 0.005em;
+
+  /* Label — DM Sans, uppercase tracked */
+  --fs-label: 12px;        --lh-label: 1.20;        --ls-label: 0.16em;
+
+  /* Weights — restraint by design */
+  --fw-serif-regular: 400;
+  --fw-serif-medium: 500;
+  --fw-serif-semi: 600;
+  --fw-sans-light: 300;
+  --fw-sans-regular: 400;
+  --fw-sans-medium: 500;
+
+  /* ---------- SPACING — 4-based ramp ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* ---------- RADIUS ---------- */
+  --r-subtle: 4px;     /* inputs, badges, small chips */
+  --r-card: 12px;      /* cards, modals, sheets */
+  --r-pill: 100px;     /* buttons, pills, filter chips */
+
+  /* ---------- SHADOW — dark cards ---------- */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.60);
+  --shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.70);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.78);
+  --glow-gold: 0 0 0 1px rgba(201, 168, 76, 0.35), 0 0 24px rgba(201, 168, 76, 0.18);
+
+  /* ---------- MOTION ---------- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-default: 200ms;
+  --dur-page: 350ms;
+  --tr-default: all var(--dur-default) var(--ease-out);
+  --tr-page: all var(--dur-page) var(--ease-in-out);
+
+  /* ---------- BREAKPOINTS (for reference) ---------- */
+  --bp-sm: 640px;
+  --bp-md: 900px;
+  --bp-lg: 1200px;
+  --bp-xl: 1480px;
+}
+
+/* ============================================================
+   Base resets + semantic element styles
+   ============================================================ */
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  font-weight: var(--fw-sans-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, .display-lg, .display-md, .display-sm {
+  font-family: var(--font-serif);
+  color: var(--fg);
+  font-weight: var(--fw-serif-regular);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.display-lg { font-size: var(--fs-display-lg); line-height: var(--lh-display-lg); letter-spacing: var(--ls-display-lg); }
+.display-md { font-size: var(--fs-display-md); line-height: var(--lh-display-md); letter-spacing: var(--ls-display-md); }
+.display-sm { font-size: var(--fs-display-sm); line-height: var(--lh-display-sm); letter-spacing: var(--ls-display-sm); }
+
+h1, .h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2, .h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+
+p, .body { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); color: var(--fg); }
+.body-sm { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--fg); }
+.muted   { color: var(--fg-muted); }
+.faint   { color: var(--fg-faint); }
+
+.label, .eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  font-weight: var(--fw-sans-medium);
+  color: var(--fg-muted);
+}
+
+.gold        { color: var(--gold); }
+.champagne   { color: var(--champagne); }
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--dur-default) var(--ease-out);
+}
+a:hover { color: var(--champagne); }
+
+::selection {
+  background: rgba(201, 168, 76, 0.35);
+  color: var(--ivory);
+}
+
+hr.rule {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--aged-gold) 18%, var(--aged-gold) 82%, transparent);
+  opacity: 0.65;
+}
+
+/* ============================================================
+   LIGHT THEME — applied when <html data-theme="light">
+   Keeps gold + aged-gold accents the same; remaps neutrals.
+   ============================================================ */
+[data-theme="light"] {
+  --obsidian: #FFFFFF;        /* pure white page bg */
+  --card-surface: #FAF7F1;    /* faintly warm card surface */
+  --ivory: #1F1A10;           /* warm dark text */
+  --gold: #B58E2C;            /* slightly darker for legibility on white */
+  --champagne: #C9A84C;       /* hover */
+  --aged-gold: #8B6E2E;       /* border — unchanged */
+
+  --ivory-muted: rgba(31, 26, 16, 0.62);
+  --ivory-faint: rgba(31, 26, 16, 0.38);
+  --hairline: rgba(139, 110, 46, 0.32);
+  --hairline-strong: rgba(139, 110, 46, 0.55);
+  --overlay-scrim: rgba(245, 240, 232, 0.72);
+  --shadow-scrim: rgba(31, 26, 16, 0.18);
+
+  --shadow-card: 0 4px 24px rgba(31, 26, 16, 0.10);
+  --shadow-card-hover: 0 8px 32px rgba(31, 26, 16, 0.16);
+  --shadow-modal: 0 24px 64px rgba(31, 26, 16, 0.18);
+  --glow-gold: 0 0 0 1px rgba(181, 142, 44, 0.4), 0 0 24px rgba(181, 142, 44, 0.18);
+
+  --bg: var(--obsidian);
+  --bg-elevated: var(--card-surface);
+  --fg: var(--ivory);
+  --fg-muted: var(--ivory-muted);
+  --fg-faint: var(--ivory-faint);
+  --accent: var(--gold);
+  --accent-hover: var(--champagne);
+  --border: var(--hairline);
+  --border-strong: var(--aged-gold);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(181, 142, 44, 0.28);
+  color: var(--ivory);
+}
+
+/* Subtle film-grain noise overlay — apply to hero panels */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/></svg>");
+}

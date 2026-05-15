@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Logo / Wordmark</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 32px 28px; background: var(--obsidian); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .cell { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .cell img { height: 56px; width: auto; display: block; }
+  .cell .label { font-family: var(--font-sans); font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ivory-muted); }
+  .cell.small img { height: 36px; }
+</style>
+</head>
+<body>
+  <div class="cell">
+    <img src="../assets/logo-gold.png" alt="NuviraHub logo — primary lockup" />
+    <span class="label">Primary · Horizontal</span>
+  </div>
+  <div class="cell small">
+    <img src="../assets/logo-gold.png" alt="NuviraHub logo — small lockup" />
+    <span class="label">Small · Nav</span>
+  </div>
+</body>
+</html>

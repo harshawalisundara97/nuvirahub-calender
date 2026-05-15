@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Motion Tokens</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: var(--obsidian); font-family: var(--font-sans); }
+  .row { display: grid; grid-template-columns: 110px 1fr 100px; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+  .row:last-child { border-bottom: 0; }
+  .name { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .meta { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-muted); text-align: right; }
+  .track { position: relative; height: 22px; background: rgba(245,240,232,0.06); border-radius: 100px; overflow: hidden; }
+  .dot { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--gold); animation-iteration-count: infinite; animation-direction: alternate; }
+  .d200 { animation: slide 1s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate; }
+  .d350 { animation: slide 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate; }
+  .d120 { animation: slide 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite alternate; }
+  @keyframes slide { from { left: 3px; } to { left: calc(100% - 19px); } }
+</style>
+</head>
+<body>
+  <div class="row"><span class="name">Fast</span><div class="track"><div class="dot d120"></div></div><span class="meta">120 ms</span></div>
+  <div class="row"><span class="name">Default</span><div class="track"><div class="dot d200"></div></div><span class="meta">200 ms · ease-out</span></div>
+  <div class="row"><span class="name">Page</span><div class="track"><div class="dot d350"></div></div><span class="meta">350 ms · ease-in-out</span></div>
+</body>
+</html>

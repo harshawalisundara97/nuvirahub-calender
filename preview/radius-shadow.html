@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Radius & Shadow</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: var(--obsidian); font-family: var(--font-sans); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .swatch { width: 100%; height: 88px; background: var(--card-surface); box-shadow: inset 0 0 0 1px var(--hairline); display: flex; align-items: center; justify-content: center; }
+  .r-subtle { border-radius: 4px; }
+  .r-card   { border-radius: 12px; }
+  .r-pill   { border-radius: 100px; }
+  .label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .px    { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-muted); }
+  .row2 { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .shadowed { box-shadow: 0 4px 24px rgba(0,0,0,0.6); background: var(--card-surface); height: 92px; border-radius: 12px; display:flex; align-items:center; justify-content:center; color: var(--ivory-muted); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .glow { box-shadow: 0 0 0 1px rgba(201,168,76,0.35), 0 0 24px rgba(201,168,76,0.18); }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell"><div class="swatch r-subtle"></div><span class="label">Subtle</span><span class="px">4 px</span></div>
+    <div class="cell"><div class="swatch r-card"></div><span class="label">Card</span><span class="px">12 px</span></div>
+    <div class="cell"><div class="swatch r-pill"></div><span class="label">Pill</span><span class="px">100 px</span></div>
+  </div>
+  <div class="row2">
+    <div class="shadowed">Shadow · Card</div>
+    <div class="shadowed glow">Glow · Gold</div>
+  </div>
+</body>
+</html>

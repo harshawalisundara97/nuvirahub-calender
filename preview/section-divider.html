@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Section Divider</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 36px 28px; background: var(--obsidian); }
+  .divider { display: flex; align-items: center; gap: 18px; margin: 20px 0; }
+  .divider .line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--aged-gold) 30%, var(--aged-gold) 70%, transparent); }
+  .divider .label { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); }
+  .divider.ornate .line { background: linear-gradient(90deg, transparent, var(--aged-gold) 50%); }
+  .divider.ornate .line.r { background: linear-gradient(270deg, transparent, var(--aged-gold) 50%); }
+  .diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+</style>
+</head>
+<body>
+  <div class="divider"><span class="line"></span><span class="label">Autumn Season</span><span class="line"></span></div>
+  <div class="divider ornate">
+    <span class="line"></span>
+    <span class="diamond"></span>
+    <span class="label">Featured Events</span>
+    <span class="diamond"></span>
+    <span class="line r"></span>
+  </div>
+</body>
+</html>

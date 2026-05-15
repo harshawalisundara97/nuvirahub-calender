@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Buttons</title>
+<link rel="stylesheet" href="../colors_and_type.css" />
+<style>
+  body { margin: 0; padding: 28px; background: var(--obsidian); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; align-items: center; }
+  .lab { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 24px; border-radius: 100px; font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 200ms cubic-bezier(0.22,0.61,0.36,1); border: 1px solid transparent; }
+  .btn-primary { background: var(--gold); color: var(--obsidian); }
+  .btn-primary:hover { background: var(--champagne); }
+  .btn-secondary { background: transparent; color: var(--gold); border-color: var(--gold); }
+  .btn-secondary:hover { color: var(--champagne); border-color: var(--champagne); background: rgba(201,168,76,0.06); }
+  .btn-ghost { background: transparent; color: var(--ivory); border-color: rgba(139,110,46,0.5); }
+  .btn-ghost:hover { color: var(--champagne); border-color: var(--champagne); }
+  .btn-sm { height: 32px; padding: 0 16px; font-size: 11px; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <span class="lab">Primary · Filled</span>
+    <span><button class="btn btn-primary">Get Tickets</button></span>
+
+    <span class="lab">Secondary · Outlined</span>
+    <span><button class="btn btn-secondary">View Details</button></span>
+
+    <span class="lab">Ghost · Hairline</span>
+    <span><button class="btn btn-ghost">Login</button></span>
+
+    <span class="lab">Small · Filled</span>
+    <span><button class="btn btn-primary btn-sm">Reserve</button></span>
+  </div>
+</body>
+</html>
